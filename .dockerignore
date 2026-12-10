@@ -1,0 +1,33 @@
+# Start with an empty context; include only deployable files.
+**
+!requirements.txt
+!database.py
+!dashboard_data.py
+!dynamodb_history.py
+!lambda_collector.py
+!main.py
+!web.py
+!static/
+!static/**
+!scripts/
+!scripts/import_snapshot.py
+
+# Also exclude local/private files underneath otherwise included directories.
+**/.env
+**/.env.*
+**/.evn
+**/.git
+**/.venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.DS_Store
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>ランクダッシュボード | APEX TRACKER</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="/static/vendor/chart.umd.min.js" defer></script>
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 6h10c2.2 0 3.4 2 4 5l1 5c.5 3-2 4-4 2l-2-2H8l-2 2c-2 2-4.5 1-4-2l1-5c.7-3 1.8-5 4-5Z"/><path d="M7 9v4m-2-2h4m7.5-1h.01M18.5 12h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M4 10.5h16m-12 4h2m3 0h2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-player" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 8 4 14 0v9c-6 4-9-4-14 0"/></symbol>
+    <symbol id="i-high" viewBox="0 0 24 24"><path d="m3 19 7-13 4 7 2-4 5 10H3Zm4.5-8 2.5 2 2.5-2"/></symbol>
+    <symbol id="i-low" viewBox="0 0 24 24"><path d="M4 19h16M12 4v10m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-arrowleft" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-arrowright" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <div class="brand" aria-label="APEX TRACKER">
+        <span>APEX <b>TRACKER</b></span>
+      </div>
+      <div class="mast-data">
+        <span class="platform"><svg class="ico"><use href="#i-gamepad"/></svg><span id="platform">—</span></span>
+        <span class="sync" id="sync" data-state="loading" role="status"><span class="status-dot"></span><span id="sync-text">読み込み中</span></span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-heading">
+      <h1>ランクダッシュボード</h1>
+      <div class="page-tools">
+        <div class="date"><svg class="ico"><use href="#i-calendar"/></svg><span id="date">—</span><span class="timezone">JST</span></div>
+        <button class="refresh-button" id="refresh-button" type="button">画面を更新</button>
+      </div>
+    </div>
+    <div class="notice" id="refresh-error" data-state="error" role="status" hidden></div>
+    <div class="notice" id="notice" role="status" hidden></div>
+    <section class="hero" aria-labelledby="current-title">
+      <svg class="terrain" aria-hidden="true" viewBox="0 0 650 212" preserveAspectRatio="xMaxYMax slice">
+        <defs>
+          <linearGradient id="sky" x2=".92" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#282127"/><stop offset="1" stop-color="#602d33"/></linearGradient>
+          <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ed7265"/><stop offset="1" stop-color="#ab4148"/></linearGradient>
+          <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#251e25"/><stop offset="1" stop-color="#37212b"/></linearGradient>
+          <pattern id="grid" width="33" height="33" patternUnits="userSpaceOnUse"><path d="M0 33V0h33" fill="none" stroke="#e7a7a5" stroke-opacity=".09" stroke-width=".7"/></pattern>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h650v212H0z"/><path fill="url(#grid)" d="M0 0h650v212H0z"/>
+        <g fill="none" stroke="#ffb3a6" stroke-width=".8" opacity=".14"><circle cx="462" cy="78" r="67"/><circle cx="462" cy="78" r="75" stroke-dasharray="2 5"/><path d="M367 78h15m159 0h17M462 0v8m88 28 27-8 42 1m-288 44 35-10 27 1"/></g>
+        <circle cx="462" cy="78" r="51" fill="url(#sun)"/>
+        <g fill="none" stroke="#e4a09a" stroke-width="1" opacity=".38"><path d="m285 57 55-12 29 1 15-3 43 1m80-4 32-6h29l25-6m-196 61 19-4h31m-15 9 39-2 35-8h28"/><path d="m345 31 37-7h21m110 75 35-8h43"/></g>
+        <path fill="#75434b" d="m0 145 38-14 20 4 38-21 28 7 28-14 20 3 38-30 21 4 42-28 23 21 14 1 20 17 18-6 13-12 13 5 17-14 25 13 13-6 19 7 18-6 35 11 13-5 27 9 29-16 14 5 21-10 11 5 33-12v148H0z"/>
+        <path fill="#92505a" d="m261 66 12-10 23 21 14 1 20 17-26-9-10 1-16-15-10 2zm96 14 5-4 12 5 17-14 25 13-21-6-13 10-8-1-9 5z"/>
+        <path fill="#502f3b" d="m0 162 61-21 22-1 23-12 21 7 38-14 21 6 27-6 15 5 32-26 10 3 23-17 13 2 15-11 10-1 13-16 7 5 9-5 22 29 12 2 16 17 18-5 21 11 28-8 24 2 45-26 10 4 16-10 26 4 33-15v147H0z"/>
+        <path fill="#8a4950" d="m288 91 5-5 13 2 15-11 10-1 13-16 7 5 9-5-10 14-8 2-6 15-10-5-18 10-6-3-29 14z"/>
+        <path fill="#392832" d="m0 169 37-9 22 3 41-19 21 4 34-18 15 2 22-13 19 6 29-13 21 1 13 7 18-1 25 16 20-2 13 8 31-6 19 2 38-21 20-2 26-21 13 3 15-11 11-1 27-33 14-5 9-11 12 7 13-5 25 33 13 3 22 23v120H0z"/>
+        <path fill="#a1575a" d="m466 97 15-6 6-8 10 2 15-11 11-1 27-33 14-5 9-11 12 7 13-5-8 10-10 1-3 15-13 6-9 15-14 4-6 13-9-6-17 4-4 6-8-4-19 12z"/>
+        <path fill="#643c46" d="m576 26-5 14-8 4-3 9 5-4 5-1 8-8 5-6zm19 1 12 18 18 16 10 3 15 18v8l-20-15-10-5-14-17z"/>
+        <path fill="#30252e" d="m0 176 39-8 46 5 42-14 30 2 30-19 30 8 30-10 21 7 37-5 28 8 16-1 20 6 23-4 21 3 35-11 29 1 26-8 24 6 23-4 20 3 34-15 17 1 22-10 17 2 22-7v99H0z"/>
+        <path fill="url(#front)" d="m0 173 49 3 43-8 61 13 32-4 34 3 28-10 27 4 31-3 34 9 41-2 27 5 30-6 24 3 31-8 21 3 30-12 23 3 22-11 13 2 17-6 13 3 25-9v67H0z"/>
+        <g fill="none" stroke="#d7908d" opacity=".17"><path d="m371 212 37-13 26-1 25-6 28 3 26-9 18 3 36-15 22 2 18-8 21 1 22-9m-195 52 20-7 18 1 28-9 20 1 29-9 22 1 22-8 16 1 20-9m-134 39 26-5 14 1 32-8 20 2 33-11 9 1"/></g>
+      </svg>
+      <div class="hero-inner">
+        <div class="hero-title"><span class="red-slash"></span><h2 id="current-title">現在のランク</h2></div>
+        <div class="rank-row">
+          <div class="rank-values">
+            <div id="rank-name" class="rank-name">—</div>
+            <div class="rank-score"><span id="current-rp">—</span><span class="rp-unit">RP</span></div>
+          </div>
+          <div class="hero-change"><span class="hero-change-label">本日の増減</span><strong id="hero-delta">—</strong></div>
+        </div>
+        <div class="hero-meta">
+          <span id="player-meta" hidden><svg class="ico"><use href="#i-player"/></svg><span id="player"></span></span>
+          <span><svg class="ico"><use href="#i-clock"/></svg>最終取得 <time id="last-record">—</time></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="daily" aria-labelledby="daily-title">
+      <div class="section-heading"><h2 id="daily-title">本日の戦績</h2><span class="section-meta" id="record-count"></span></div>
+      <div class="metric-grid">
+        <div class="metric"><div class="metric-label"><svg class="ico"><use href="#i-trend"/></svg>RP増減</div><div class="metric-value"><span id="daily-change">—</span><span>RP</span></div><div class="metric-note" id="change-note" hidden></div></div>
+        <div class="metric"><div class="metric-label"><svg class="ico"><use href="#i-flag"/></svg>記録開始時</div><div class="metric-value"><span id="first-rp">—</span><span>RP</span></div></div>
+        <div class="metric"><div class="metric-label"><svg class="ico"><use href="#i-high"/></svg>最高RP</div><div class="metric-value"><span id="max-rp">—</span><span>RP</span></div></div>
+        <div class="metric"><div class="metric-label"><svg class="ico"><use href="#i-low"/></svg>最低RP</div><div class="metric-value"><span id="min-rp">—</span><span>RP</span></div></div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chart-title">
+      <div class="panel-heading">
+        <h2 id="chart-title">RP推移</h2>
+        <div class="chart-periods" id="chart-periods" role="group" aria-label="グラフの表示期間">
+          <button type="button" data-chart-days="1" aria-pressed="true" aria-controls="chart-wrap">今日</button>
+          <button type="button" data-chart-days="7" aria-pressed="false" aria-controls="chart-wrap">7日間</button>
+          <button type="button" data-chart-days="30" aria-pressed="false" aria-controls="chart-wrap">30日間</button>
+        </div>
+        <div class="legend"><span></span>RP</div>
+      </div>
+      <div class="chart-wrap" id="chart-wrap"><canvas id="chart" tabindex="0" aria-label="RP推移。左右の矢印キーで各記録を確認できます。" hidden></canvas>
+        <div class="chart-empty" id="chart-empty" role="status">読み込み中…</div></div>
+      <span class="sr-only" id="chart-reader" aria-live="polite"></span>
+    </section>
+
+    <section class="panel history-panel" aria-labelledby="history-title">
+      <div class="panel-heading">
+        <h2 id="history-title">最近の戦績履歴</h2>
+        <div class="history-modes" id="history-modes" role="group" aria-label="履歴の表示形式">
+          <button type="button" data-history-mode="change_history" aria-pressed="true" aria-controls="history-body">RP変動のみ</button>
+          <button type="button" data-history-mode="history" aria-pressed="false" aria-controls="history-body">全取得履歴</button>
+        </div>
+        <span class="section-meta" id="history-range"></span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">取得時刻 <span>JST</span></th><th scope="col">ランク</th><th scope="col" class="align-end">RP</th><th scope="col" class="align-end">前回比</th></tr></thead>
+        <tbody id="history-body"><tr><td class="table-empty" colspan="4">読み込み中…</td></tr></tbody>
+      </table></div>
+      <nav class="paging" id="paging" aria-label="履歴のページ送り" hidden>
+        <button id="history-prev" type="button"><svg class="ico"><use href="#i-arrowleft"/></svg>前へ</button>
+        <span id="page-caption"></span>
+        <button id="history-next" type="button">次へ<svg class="ico"><use href="#i-arrowright"/></svg></button>
+      </nav>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <div class="footer-meta">
+      <span>画面更新時刻 <time id="view-updated-at">—</time></span>
+      <span>戦績取得間隔 <b id="api-interval">—</b></span>
+    </div>
+    <a href="https://apexlegendsstatus.com" target="_blank" rel="noopener noreferrer">Data provided by Apex Legends Status<svg class="ico"><use href="#i-external"/></svg></a>
+    <small class="legal" lang="en">This website is not endorsed by or affiliated with EA or its licensors.</small>
+  </footer>
+</body>
+</html>

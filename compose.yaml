@@ -1,0 +1,35 @@
+x-app: &app
+  build: .
+  image: apex-tracker-portfolio:local
+  pull_policy: never
+  init: true
+  restart: unless-stopped
+
+x-dashboard-env: &dashboard-env
+  APEX_DB_PATH: ${APEX_CONTAINER_DB_PATH:-/data/apex_stats.db}
+  APEX_PLAYER_NAME: ${APEX_PLAYER_NAME:-}
+  APEX_PLATFORM: ${APEX_PLATFORM:-}
+  APEX_POLL_INTERVAL_SECONDS: ${APEX_POLL_INTERVAL_SECONDS-300}
+
+services:
+  web:
+    <<: *app
+    command: ["python", "-m", "uvicorn", "web:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment: *dashboard-env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - stats:/data:ro
+
+  collector:
+    <<: *app
+    profiles: ["collect"]
+    command: ["python", "main.py", "--watch"]
+    environment:
+      <<: *dashboard-env
+      APEX_API_KEY: ${APEX_API_KEY:-}
+    volumes:
+      - stats:/data
+
+volumes:
+  stats: {}
